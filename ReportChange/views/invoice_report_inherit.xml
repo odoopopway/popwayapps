@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <template id="invoice_pdf_right_elements_fix"
+              inherit_id="account.report_invoice_document">
+
+        <xpath expr="//div[@id='right-elements']" position="replace">
+
+            <div id="right-elements"
+                 class="col-5 mt-5 ms-5 d-inline-block float-end">
+
+                <!-- BALANCE DUE (TOP) -->
+                <div class="text-end mb-4">
+                    <div class="fw-bold text-muted">Balance Due</div>
+                    <div class="fs-3 fw-bold">
+                        <span t-field="o.amount_residual"
+                              t-options="{'widget': 'monetary',
+                                          'display_currency': o.currency_id}"/>
+                    </div>
+                </div>
+
+                <!-- TOTALS TABLE -->
+                <table class="table table-borderless text-end">
+
+                    <tr>
+                        <td class="text-start text-muted">Sub Total</td>
+                        <td>
+                            <span t-field="o.amount_untaxed"/>
+                        </td>
+                    </tr>
+
+                    <tr t-if="o.amount_tax">
+                        <td class="text-start text-muted">
+                            Tax
+                            <t t-if="o.tax_totals">
+                                (
+                                <t t-out="o.tax_totals['amount_total'] != 0 and
+                                          (o.tax_totals['amount_tax'] * 100 / o.tax_totals['amount_untaxed']) | round(2)"/>
+                                %)
+                            </t>
+                        </td>
+                        <td>
+                            <span t-field="o.amount_tax"/>
+                        </td>
+                    </tr>
+
+                    <tr class="fw-bold border-top">
+                        <td class="text-start">Total</td>
+                        <td>
+                            <span t-field="o.amount_total"/>
+                        </td>
+                    </tr>
+
+                </table>
+
+                <!-- BLUE BALANCE DUE BAR -->
+                <div class="mt-3 p-3 text-white text-end"
+                     style="background-color:#3f72a5;">
+                    <div class="fw-bold">Balance Due</div>
+                    <div class="fs-5 fw-bold">
+                        <span t-field="o.amount_residual"
+                              t-options="{'widget': 'monetary',
+                                          'display_currency': o.currency_id}"/>
+                    </div>
+                </div>
+
+            </div>
+
+        </xpath>
+
+    </template>
+
+</odoo>
